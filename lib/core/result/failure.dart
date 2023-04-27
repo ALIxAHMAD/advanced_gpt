@@ -8,3 +8,8 @@ abstract class Failure extends Equatable {
   @override
   List<Object?> get props => [message];
 }
+
+// General failures
+class LocalDataSourceFailure extends Failure {
+  const LocalDataSourceFailure(String message) : super(message);
+}
