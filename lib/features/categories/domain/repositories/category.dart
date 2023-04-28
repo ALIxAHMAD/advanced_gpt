@@ -1,6 +1,6 @@
-import 'package:advanced_gpt/core/result/failure.dart';
-import 'package:advanced_gpt/core/result/success.dart';
-import 'package:advanced_gpt/features/categories/domain/entities/category.dart';
+import '../../../../core/result/failure.dart';
+import '../../../../core/result/success.dart';
+import '../entities/category.dart';
 import 'package:dartz/dartz.dart';
 
 // Categories repository abstract class

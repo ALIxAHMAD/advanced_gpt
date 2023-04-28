@@ -1,4 +1,4 @@
-import 'package:advanced_gpt/features/categories/data/models/category.dart';
+import '../models/category.dart';
 
 abstract class CategoriesLocalDataSource {
   // list all saved categories from data source

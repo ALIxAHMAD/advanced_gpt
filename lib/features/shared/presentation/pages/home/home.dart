@@ -1,0 +1,65 @@
+import '../../../../categories/domain/repositories/category.dart';
+import '../../cubit/home/home_cubit.dart';
+import 'components/categories_list.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class HomePage extends StatefulWidget {
+  const HomePage({Key? key}) : super(key: key);
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  late final HomeCubit cubit;
+  @override
+  void initState() {
+    super.initState();
+    cubit = HomeCubit(
+      repository: RepositoryProvider.of<CategoriesRepository>(context),
+    );
+    cubit.init();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<HomeCubit>(
+      create: (context) => cubit,
+      child: const HomeScreenWeb(),
+    );
+  }
+}
+
+class HomeScreenWeb extends StatelessWidget {
+  const HomeScreenWeb({
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<HomeCubit, HomeState>(
+      listener: (context, state) {
+        // TODO: implement listener
+      },
+      builder: (context, state) {
+        return Scaffold(
+          body: Row(
+            children: [
+              Expanded(
+                child: Container(
+                  color: Theme.of(context).primaryColorDark,
+                  child: const CategoriesList(),
+                ),
+              ),
+              Expanded(
+                flex: 5,
+                child: Container(),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,7 +1,7 @@
-import 'package:advanced_gpt/features/categories/data/datasources/hive/data_source.dart';
-import 'package:advanced_gpt/features/categories/data/models/category.dart';
-import 'package:advanced_gpt/features/categories/data/repositories/category_impl.dart';
-import 'package:advanced_gpt/features/categories/domain/repositories/category.dart';
+import 'features/categories/data/datasources/hive/data_source.dart';
+import 'features/categories/data/models/category.dart';
+import 'features/categories/data/repositories/category_impl.dart';
+import 'features/categories/domain/repositories/category.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
@@ -44,6 +44,7 @@ class MyApp extends StatelessWidget {
         routerDelegate: _appRouter.delegate(),
         routeInformationParser: _appRouter.defaultRouteParser(),
         theme: ThemeData.dark(),
+        debugShowCheckedModeBanner: false,
       ),
     );
   }
