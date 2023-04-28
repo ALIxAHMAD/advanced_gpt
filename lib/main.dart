@@ -1,64 +1,49 @@
+import 'package:advanced_gpt/features/categories/data/datasources/hive/data_source.dart';
+import 'package:advanced_gpt/features/categories/data/models/category.dart';
+import 'package:advanced_gpt/features/categories/data/repositories/category_impl.dart';
+import 'package:advanced_gpt/features/categories/domain/repositories/category.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive/hive.dart';
+import 'package:path_provider/path_provider.dart' as path_provider;
 
-void main() {
-  runApp(const MyApp());
+import 'core/router/router.gr.dart';
+
+const categoriesBoxName = 'categories';
+
+void main() async {
+  // Path to a directory where the application may place data that is user-generated
+  final applicationDocumentsDirectory =
+      await path_provider.getApplicationDocumentsDirectory();
+  // Initialize Hive by giving it a home directory.
+  Hive.init(applicationDocumentsDirectory.path);
+  // Register our category model adapter to hive
+  Hive.registerAdapter(CategoryModelAdapter());
+  // Open the categories box
+  await Hive.openBox<CategoryModel>(categoriesBoxName);
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  MyApp({Key? key}) : super(key: key);
+
+  final _appRouter = AppRouter();
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({Key? key, required this.title}) : super(key: key);
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'You have pushed the button this many times:',
-            ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headline4,
-            ),
-          ],
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<CategoriesRepository>(
+          create: (context) {
+            return CategoriesRepositoryImpl(
+              dataSource: HiveCategoriesDataSource(),
+            );
+          },
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+      ],
+      child: MaterialApp.router(
+        routerDelegate: _appRouter.delegate(),
+        routeInformationParser: _appRouter.defaultRouteParser(),
+        theme: ThemeData.dark(),
       ),
     );
   }

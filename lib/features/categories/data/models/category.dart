@@ -1,9 +1,16 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:advanced_gpt/features/categories/domain/entities/category.dart';
+import 'package:hive/hive.dart';
 
-class CategoryModel {
+part 'category.g.dart';
+
+@HiveType(typeId: 0)
+class CategoryModel extends HiveObject {
+  @HiveField(0)
   final String name;
+  @HiveField(1)
   final String id;
+
   CategoryModel({
     required this.name,
     required this.id,
@@ -18,7 +25,7 @@ class CategoryModel {
   }
 }
 
-class CategoriesModel {
+class CategoriesModel extends HiveObject {
   final List<CategoryModel> categories;
 
   CategoriesModel({

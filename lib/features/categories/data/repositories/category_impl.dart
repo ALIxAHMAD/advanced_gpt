@@ -3,7 +3,7 @@ import 'package:dartz/dartz.dart';
 
 import 'package:advanced_gpt/core/result/failure.dart';
 import 'package:advanced_gpt/core/result/success.dart';
-import 'package:advanced_gpt/features/categories/data/datasources/data_source.dart';
+import 'package:advanced_gpt/features/categories/data/datasources/local_data_source.dart';
 import 'package:advanced_gpt/features/categories/domain/entities/category.dart';
 import 'package:advanced_gpt/features/categories/domain/repositories/category.dart';
 
@@ -14,10 +14,10 @@ class CategoriesRepositoryImpl implements CategoriesRepository {
     required this.dataSource,
   });
   @override
-  Future<Either<Failure, Success>> createCategory(String name) async {
+  Future<Either<Failure, String>> createCategory(String name) async {
     try {
-      await dataSource.createCategory(name);
-      return Right(Success());
+      final id = await dataSource.createCategory(name);
+      return Right(id);
     } catch (e) {
       return Left(LocalDataSourceFailure(e.toString()));
     }

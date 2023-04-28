@@ -9,7 +9,7 @@ class CreateCategoryUseCase {
 
   CreateCategoryUseCase(this.repository);
 
-  Future<Either<Failure, Success>> call(String name) {
+  Future<Either<Failure, String>> call(String name) {
     return repository.createCategory(name);
   }
 }
