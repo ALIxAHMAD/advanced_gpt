@@ -27,9 +27,11 @@ void main() async {
 class MyApp extends StatelessWidget {
   MyApp({Key? key}) : super(key: key);
 
+  // auto_route for routing
   final _appRouter = AppRouter();
   @override
   Widget build(BuildContext context) {
+    // provider for repositories to read later for bloc in pages
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider<CategoriesRepository>(
@@ -40,6 +42,8 @@ class MyApp extends StatelessWidget {
           },
         ),
       ],
+      // return MaterialApp with routing
+      // the start page is the home page
       child: MaterialApp.router(
         routerDelegate: _appRouter.delegate(),
         routeInformationParser: _appRouter.defaultRouteParser(),

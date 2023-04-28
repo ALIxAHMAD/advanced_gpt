@@ -1,10 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:advanced_gpt/core/util/constants/colors.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:advanced_gpt/features/categories/domain/entities/category.dart';
 import 'package:advanced_gpt/features/shared/presentation/cubit/home/home_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../widgets/add_category_button.dart';
 import '../widgets/update_delete_category_menu.dart';

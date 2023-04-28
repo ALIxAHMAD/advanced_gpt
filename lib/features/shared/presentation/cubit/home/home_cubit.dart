@@ -1,12 +1,12 @@
-import '../../../../categories/domain/entities/category.dart';
-import '../../../../categories/domain/repositories/category.dart';
-import '../../../../categories/domain/usecases/create_category.dart';
-import '../../../../categories/domain/usecases/list_categories.dart';
-import '../../../../categories/domain/usecases/update_category.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../categories/domain/entities/category.dart';
+import '../../../../categories/domain/repositories/category.dart';
+import '../../../../categories/domain/usecases/create_category.dart';
 import '../../../../categories/domain/usecases/delete_category.dart';
+import '../../../../categories/domain/usecases/list_categories.dart';
+import '../../../../categories/domain/usecases/update_category.dart';
 
 part 'home_state.dart';
 

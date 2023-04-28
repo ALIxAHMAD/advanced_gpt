@@ -1,5 +1,6 @@
-import '../../features/shared/presentation/pages/home/home.dart';
 import 'package:auto_route/auto_route.dart';
+
+import '../../features/shared/presentation/pages/home/home.dart';
 
 @MaterialAutoRouter(
   replaceInRouteName: 'Page|Screen,Route',

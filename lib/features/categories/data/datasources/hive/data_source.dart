@@ -1,10 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:advanced_gpt/main.dart';
-import 'package:hive/hive.dart';
-
 import 'package:advanced_gpt/core/util/helper/uuid.dart';
 import 'package:advanced_gpt/features/categories/data/datasources/local_data_source.dart';
 import 'package:advanced_gpt/features/categories/data/models/category.dart';
+import 'package:advanced_gpt/main.dart';
+import 'package:hive/hive.dart';
 
 // Hive implementation of our categories local data source
 class HiveCategoriesDataSource implements CategoriesLocalDataSource {

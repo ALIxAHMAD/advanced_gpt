@@ -1,7 +1,8 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../../core/result/failure.dart';
 import '../../../../core/result/success.dart';
 import '../entities/category.dart';
-import 'package:dartz/dartz.dart';
 
 // Categories repository abstract class
 abstract class CategoriesRepository {
