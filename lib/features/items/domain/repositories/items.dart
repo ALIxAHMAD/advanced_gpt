@@ -22,6 +22,8 @@ abstract class ItemsRepository {
   );
   // Delete Item by its id
   Future<Either<Failure, Success>> deleteItem(String id);
+  // Delete all Items by category id
+  Future<Either<Failure, Success>> deleteItems(String categoryId);
   // Item's body completion from chat gpt by roles messages
   Future<Either<Failure, ItemBodyCompletion>> itemBodyCompletion(
     String system,

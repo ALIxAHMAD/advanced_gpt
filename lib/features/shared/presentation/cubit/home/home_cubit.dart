@@ -1,3 +1,6 @@
+import 'package:advanced_gpt/features/items/domain/entities/item.dart';
+import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
+import 'package:advanced_gpt/features/items/domain/usecases/list_items_by_category_id.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,19 +14,28 @@ import '../../../../categories/domain/usecases/update_category.dart';
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
+  // categories use cases
   final ListCategoriesUseCase listCategoriesUseCase;
   final CreateCategoryUseCase createCategoryUseCase;
   final UpdateCategoryUseCase updateCategoryUseCase;
   final DeleteCategoryUseCase deleteCategoryUseCase;
+  // items use cases
+  final ListItemsByCategoryIdUseCase listItemsByCategoryIdUseCase;
 
-  HomeCubit({required CategoriesRepository repository})
-      : createCategoryUseCase = CreateCategoryUseCase(repository),
-        listCategoriesUseCase = ListCategoriesUseCase(repository),
-        updateCategoryUseCase = UpdateCategoryUseCase(repository),
-        deleteCategoryUseCase = DeleteCategoryUseCase(repository),
+  HomeCubit({
+    required CategoriesRepository categoriesRepository,
+    required ItemsRepository itemsRepository,
+  })  : createCategoryUseCase = CreateCategoryUseCase(categoriesRepository),
+        listCategoriesUseCase = ListCategoriesUseCase(categoriesRepository),
+        updateCategoryUseCase = UpdateCategoryUseCase(categoriesRepository),
+        deleteCategoryUseCase = DeleteCategoryUseCase(categoriesRepository),
+        listItemsByCategoryIdUseCase = ListItemsByCategoryIdUseCase(
+          itemsRepository,
+        ),
         super(HomeState.init());
 
   void init() async {
+    emit(state.copyWith(errorMessage: ""));
     final response = await listCategoriesUseCase();
     response.fold((l) {
       emit(state.copyWith(errorMessage: l.message));
@@ -33,6 +45,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void deleteCategory(String id) async {
+    emit(state.copyWith(errorMessage: ""));
     final response = await deleteCategoryUseCase(id);
     response.fold(
       (l) {
@@ -53,6 +66,7 @@ class HomeCubit extends Cubit<HomeState> {
     if (name == "") {
       return;
     }
+    emit(state.copyWith(errorMessage: ""));
     final response = await createCategoryUseCase(name);
     response.fold(
       (l) {
@@ -74,6 +88,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void updateCategory(String name, String id) async {
+    emit(state.copyWith(errorMessage: ""));
     final response = await updateCategoryUseCase(name, id);
     response.fold(
       (l) {
@@ -91,6 +106,17 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void selectCategory(int index) async {
-    emit(state.copyWith(selectedCategoryIndex: index));
+    emit(state.copyWith(errorMessage: ""));
+    final response = await listItemsByCategoryIdUseCase(
+      state.categories.categories[index].id,
+    );
+    response.fold((l) {
+      emit(state.copyWith(errorMessage: l.message));
+    }, (r) {
+      emit(state.copyWith(
+        items: r,
+        selectedCategoryIndex: index,
+      ));
+    });
   }
 }

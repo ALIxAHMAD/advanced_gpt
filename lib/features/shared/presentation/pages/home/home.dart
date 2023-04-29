@@ -1,3 +1,6 @@
+import 'package:advanced_gpt/features/items/data/repositories/items_impl.dart';
+import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
+
 import '../../../../categories/domain/repositories/category.dart';
 import '../../cubit/home/home_cubit.dart';
 import 'components/categories_list.dart';
@@ -17,7 +20,9 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     cubit = HomeCubit(
-      repository: RepositoryProvider.of<CategoriesRepository>(context),
+      itemsRepository: RepositoryProvider.of<ItemsRepository>(context),
+      categoriesRepository:
+          RepositoryProvider.of<CategoriesRepository>(context),
     );
     cubit.init();
   }

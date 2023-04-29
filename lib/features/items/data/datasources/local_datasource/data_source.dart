@@ -14,4 +14,6 @@ abstract class ItemsLocalDataSource {
   Future<ItemModel> getItem(String id);
   // delete a specific item from our data source by its id
   Future<void> deleteItem(String id);
+  // delete all items from our data source by their category id
+  Future<void> deleteItems(String categoryId);
 }

@@ -4,6 +4,8 @@ import 'package:hive/hive.dart';
 
 import 'package:advanced_gpt/features/items/domain/entities/item.dart';
 
+part 'item.g.dart';
+
 @HiveType(typeId: 1)
 class ItemModel {
   @HiveField(0)

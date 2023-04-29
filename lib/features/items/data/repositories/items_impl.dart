@@ -80,4 +80,10 @@ class ItemsRepositoryImpl implements ItemsRepository {
       return Left(LocalDataSourceFailure(e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, Success>> deleteItems(String categoryId) {
+    // TODO: implement deleteItems
+    throw UnimplementedError();
+  }
 }

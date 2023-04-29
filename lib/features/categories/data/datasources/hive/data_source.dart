@@ -13,7 +13,7 @@ class HiveCategoriesDataSource implements CategoriesLocalDataSource {
   Future<Id> createCategory(String name) async {
     final id = randomId();
     final category = CategoryModel(id: id.id, name: name);
-    await categoriesBox.put(id, category);
+    await categoriesBox.put(id.id, category);
     return id;
   }
 
