@@ -1,3 +1,5 @@
+import 'package:advanced_gpt/core/util/helper/id.dart';
+
 import '../../../../core/result/failure.dart';
 import '../repositories/items.dart';
 import 'package:dartz/dartz.dart';
@@ -8,7 +10,11 @@ class CreateItemUSeCase {
 
   CreateItemUSeCase(this.repository);
 
-  Future<Either<Failure, String>> call(String title, String body) {
-    return repository.createItem(title, body);
+  Future<Either<Failure, Id>> call(
+    String title,
+    String body,
+    String categoryId,
+  ) {
+    return repository.createItem(title, body, categoryId);
   }
 }

@@ -64,7 +64,7 @@ class HomeCubit extends Cubit<HomeState> {
             ..add(
               Category(
                 name: name,
-                id: r,
+                id: r.id,
               ),
             ),
         );

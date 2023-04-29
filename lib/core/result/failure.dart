@@ -13,3 +13,7 @@ abstract class Failure extends Equatable {
 class LocalDataSourceFailure extends Failure {
   const LocalDataSourceFailure(String message) : super(message);
 }
+
+class ServerFailure extends Failure {
+  const ServerFailure(String message) : super(message);
+}

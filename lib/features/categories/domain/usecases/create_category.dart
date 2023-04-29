@@ -1,4 +1,5 @@
 import '../../../../core/result/failure.dart';
+import '../../../../core/util/helper/id.dart';
 import '../repositories/category.dart';
 import 'package:dartz/dartz.dart';
 
@@ -8,7 +9,7 @@ class CreateCategoryUseCase {
 
   CreateCategoryUseCase(this.repository);
 
-  Future<Either<Failure, String>> call(String name) {
+  Future<Either<Failure, Id>> call(String name) {
     return repository.createCategory(name);
   }
 }

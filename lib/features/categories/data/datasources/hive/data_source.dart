@@ -1,5 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:advanced_gpt/core/util/helper/uuid.dart';
+import 'package:advanced_gpt/core/util/helper/id.dart';
 import 'package:advanced_gpt/features/categories/data/datasources/local_data_source.dart';
 import 'package:advanced_gpt/features/categories/data/models/category.dart';
 import 'package:advanced_gpt/main.dart';
@@ -10,9 +10,9 @@ class HiveCategoriesDataSource implements CategoriesLocalDataSource {
   final categoriesBox = Hive.box<CategoryModel>(categoriesBoxName);
 
   @override
-  Future<String> createCategory(String name) async {
+  Future<Id> createCategory(String name) async {
     final id = randomId();
-    final category = CategoryModel(id: id, name: name);
+    final category = CategoryModel(id: id.id, name: name);
     await categoriesBox.put(id, category);
     return id;
   }

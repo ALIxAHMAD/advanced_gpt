@@ -21,3 +21,11 @@ class Items {
     required this.items,
   });
 }
+
+// Item body completion entity
+class ItemBodyCompletion {
+  final String body;
+  ItemBodyCompletion({
+    required this.body,
+  });
+}
