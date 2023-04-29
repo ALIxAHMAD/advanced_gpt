@@ -1,5 +1,5 @@
 import 'package:advanced_gpt/core/util/helper/id.dart';
-import 'package:advanced_gpt/features/items/data/datasources/remote_datasource/item.dart';
+import 'package:advanced_gpt/features/items/data/models/item.dart';
 
 abstract class ItemsLocalDataSource {
   // create a new item in data source with name and return its id
