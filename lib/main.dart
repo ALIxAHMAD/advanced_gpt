@@ -4,7 +4,9 @@ import 'package:advanced_gpt/features/items/data/datasources/remote_datasource/d
 import 'package:advanced_gpt/features/items/data/models/item.dart';
 import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
 import 'package:dart_openai/openai.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+import 'core/router/router.dart';
 import 'features/categories/data/datasources/hive/data_source.dart';
 import 'features/categories/data/models/category.dart';
 import 'features/categories/data/repositories/category_impl.dart';
@@ -14,13 +16,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 
-import 'core/router/router.gr.dart';
 import 'features/items/data/repositories/items_impl.dart';
 
 const categoriesBoxName = 'categories';
 const itemsBoxName = 'items';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   // Path to a directory where the application may place data that is user-generated
   final applicationDocumentsDirectory =
       await path_provider.getApplicationDocumentsDirectory();
@@ -29,15 +31,19 @@ void main() async {
   // Register our adapters to hive
   Hive.registerAdapter(CategoryModelAdapter());
   Hive.registerAdapter(ItemModelAdapter());
-  // Open the our boxes
+  // Open our boxes
   await Hive.openBox<CategoryModel>(categoriesBoxName);
   await Hive.openBox<ItemModel>(itemsBoxName);
+  // load our environment variables
+  await dotenv.load(fileName: ".env");
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
   MyApp({Key? key}) : super(key: key);
 
+  // parse our environment variables
+  final env = Env.parseConfig();
   // auto_route for routing
   final _appRouter = AppRouter();
   @override
@@ -54,7 +60,7 @@ class MyApp extends StatelessWidget {
         ),
         RepositoryProvider<ItemsRepository>(
           create: (context) {
-            OpenAI.apiKey = Env.apiKey;
+            OpenAI.apiKey = env.apiKey;
             return ItemsRepositoryImpl(
               remoteDataSource: OpenAIItemsDataSource(openAI: OpenAI.instance),
               localDataSource: HiveItemsDataSource(),
@@ -65,8 +71,7 @@ class MyApp extends StatelessWidget {
       // return MaterialApp with routing
       // the start page is the home page
       child: MaterialApp.router(
-        routerDelegate: _appRouter.delegate(),
-        routeInformationParser: _appRouter.defaultRouteParser(),
+        routerConfig: _appRouter.config(),
         theme: ThemeData.dark(),
         debugShowCheckedModeBanner: false,
       ),

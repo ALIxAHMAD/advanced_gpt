@@ -25,8 +25,7 @@ class CategoriesList extends StatelessWidget {
             final category = state.categories.categories[index - 1];
             return CategoryListTile(
               category: category,
-              index: index,
-              selected: index == state.selectedCategoryIndex,
+              selected: state.selectedCategoryId == category.id,
             );
           },
         );
@@ -40,12 +39,10 @@ class CategoryListTile extends StatelessWidget {
     Key? key,
     required this.category,
     required this.selected,
-    required this.index,
   }) : super(key: key);
 
   final Category category;
   final bool selected;
-  final int index;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +52,7 @@ class CategoryListTile extends StatelessWidget {
         color: selected ? kGreyColor : kBlackColor,
         child: ListTile(
           onTap: () {
-            BlocProvider.of<HomeCubit>(context).selectCategory(index);
+            BlocProvider.of<HomeCubit>(context).selectCategory(category.id);
           },
           title: Text(
             category.name,

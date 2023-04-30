@@ -1,5 +1,7 @@
 import 'package:advanced_gpt/features/items/data/repositories/items_impl.dart';
 import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
+import 'package:advanced_gpt/features/shared/presentation/pages/home/components/items_grid.dart';
+import 'package:auto_route/auto_route.dart';
 
 import '../../../../categories/domain/repositories/category.dart';
 import '../../cubit/home/home_cubit.dart';
@@ -7,6 +9,7 @@ import 'components/categories_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+@RoutePage()
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
 
@@ -59,7 +62,11 @@ class HomeScreenWeb extends StatelessWidget {
               ),
               Expanded(
                 flex: 5,
-                child: Container(),
+                child: Container(
+                  child: state.selectedCategoryId == ""
+                      ? Container()
+                      : const ItemsGrid(),
+                ),
               ),
             ],
           ),

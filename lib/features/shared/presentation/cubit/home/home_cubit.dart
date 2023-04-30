@@ -54,10 +54,12 @@ class HomeCubit extends Cubit<HomeState> {
       (r) {
         final categories = state.categories.categories
           ..removeWhere((element) => element.id == id);
-        emit(state.copyWith(
-          categories: Categories(categories: categories),
-          selectedCategoryIndex: 0,
-        ));
+        emit(state.copyWith(categories: Categories(categories: categories)));
+        if (state.selectedCategoryId == id) {
+          emit(state.copyWith(
+            selectedCategoryId: "",
+          ));
+        }
       },
     );
   }
@@ -105,17 +107,16 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  void selectCategory(int index) async {
+  void selectCategory(String id) async {
     emit(state.copyWith(errorMessage: ""));
-    final response = await listItemsByCategoryIdUseCase(
-      state.categories.categories[index].id,
-    );
+    final selectedCategoryId = id;
+    final response = await listItemsByCategoryIdUseCase(selectedCategoryId);
     response.fold((l) {
       emit(state.copyWith(errorMessage: l.message));
     }, (r) {
       emit(state.copyWith(
         items: r,
-        selectedCategoryIndex: index,
+        selectedCategoryId: selectedCategoryId,
       ));
     });
   }

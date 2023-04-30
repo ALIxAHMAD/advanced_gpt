@@ -1,9 +1,15 @@
-import 'package:envied/envied.dart';
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-part 'env.g.dart';
+class Env {
+  final String apiKey;
+  Env({
+    required this.apiKey,
+  });
 
-@Envied(path: ".env")
-abstract class Env {
-  @EnviedField(varName: 'OPEN_AI_API_KEY', obfuscate: true)
-  static final apiKey = _Env.apiKey;
+  factory Env.parseConfig() {
+    return Env(
+      apiKey: dotenv.env['OPEN_AI_API_KEY'] ?? "",
+    );
+  }
 }

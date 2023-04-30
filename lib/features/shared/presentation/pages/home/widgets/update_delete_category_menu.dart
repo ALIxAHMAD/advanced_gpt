@@ -21,7 +21,7 @@ class UpdateDeleteCategoryMenu extends StatelessWidget {
         return [
           PopupMenuItem(
             onTap: () {
-              WidgetsBinding?.instance.addPostFrameCallback((_) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
                 showDialog(
                   context: context,
                   builder: (context) {
@@ -38,7 +38,7 @@ class UpdateDeleteCategoryMenu extends StatelessWidget {
           ),
           PopupMenuItem(
             onTap: () {
-              WidgetsBinding?.instance.addPostFrameCallback((_) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
                 showDialog(
                   context: context,
                   builder: (context) {

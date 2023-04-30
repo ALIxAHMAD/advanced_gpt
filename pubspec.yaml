@@ -16,11 +16,12 @@ dependencies:
   dartz: ^0.10.1
   xid: ^1.0.12
   hive: ^2.2.3
-  auto_route: ^5.0.1
   flutter_bloc: ^8.1.2
   path_provider: ^2.0.14
   dart_openai: ^1.9.6
   envied: ^0.3.0
+  auto_route: ^6.4.0
+  flutter_dotenv: ^5.0.2
 
 dev_dependencies:
   flutter_test:
@@ -28,8 +29,9 @@ dev_dependencies:
   flutter_lints: ^2.0.0
   build_runner: ^2.3.3
   hive_generator: ^2.0.0
-  auto_route_generator: ^5.0.1
-  envied_generator: ^0.3.0
+  auto_route_generator: ^6.2.0
 
 flutter:
   uses-material-design: true
+  assets:
+    - .env

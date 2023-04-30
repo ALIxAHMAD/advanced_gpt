@@ -15,22 +15,31 @@ class AddCategoryButton extends StatelessWidget {
     final cubit = BlocProvider.of<HomeCubit>(context);
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Card(
-        color: kGreyColor,
-        child: IconButton(
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) {
-                  Widget dialog = const AddUpdateCategoryDialog();
-                  return BlocProvider<HomeCubit>.value(
-                    value: cubit,
-                    child: dialog,
-                  );
-                },
+      child: InkWell(
+        onTap: () {
+          showDialog(
+            context: context,
+            builder: (context) {
+              Widget dialog = const AddUpdateCategoryDialog();
+              return BlocProvider<HomeCubit>.value(
+                value: cubit,
+                child: dialog,
               );
             },
-            icon: const Icon(Icons.add)),
+          );
+        },
+        child: Card(
+          color: kGreyColor,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              children: const [
+                Icon(Icons.add),
+                Text("Add Category"),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
