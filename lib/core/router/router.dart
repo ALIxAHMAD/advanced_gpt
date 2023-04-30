@@ -28,6 +28,9 @@ class AppRouter extends $AppRouter {
         ),
         AutoRoute(
           page: CreateItemRoute.page,
+        ),
+        AutoRoute(
+          page: ItemRoute.page,
         )
       ];
 }

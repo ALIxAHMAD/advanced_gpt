@@ -1,3 +1,4 @@
+import 'package:advanced_gpt/core/util/widgets/error_dialog.dart';
 import 'package:advanced_gpt/features/items/data/repositories/items_impl.dart';
 import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
 import 'package:advanced_gpt/features/shared/presentation/pages/home/components/items_grid.dart';
@@ -48,7 +49,14 @@ class HomeScreenWeb extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeState>(
       listener: (context, state) {
-        // TODO: implement listener
+        if (state.errorMessage != "") {
+          showDialog(
+            context: context,
+            builder: (context) {
+              return ErrorDialog(message: state.errorMessage);
+            },
+          );
+        }
       },
       builder: (context, state) {
         return Scaffold(

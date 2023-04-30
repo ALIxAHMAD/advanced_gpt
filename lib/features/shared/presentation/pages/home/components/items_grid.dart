@@ -1,6 +1,8 @@
+import 'package:advanced_gpt/core/router/router.gr.dart';
 import 'package:advanced_gpt/core/util/constants/colors.dart';
 import 'package:advanced_gpt/features/items/domain/entities/item.dart';
 import 'package:advanced_gpt/features/shared/presentation/cubit/home/home_cubit.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -47,6 +49,9 @@ class ItemGridTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: InkWell(
+        onTap: () {
+          AutoRouter.of(context).replaceAll([ItemRoute(itemId: item.id)]);
+        },
         child: Container(
           alignment: Alignment.center,
           decoration: BoxDecoration(
