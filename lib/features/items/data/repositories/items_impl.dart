@@ -82,8 +82,12 @@ class ItemsRepositoryImpl implements ItemsRepository {
   }
 
   @override
-  Future<Either<Failure, Success>> deleteItems(String categoryId) {
-    // TODO: implement deleteItems
-    throw UnimplementedError();
+  Future<Either<Failure, Success>> deleteItems(String categoryId) async {
+    try {
+      await localDataSource.deleteItems(categoryId);
+      return Right(Success());
+    } catch (e) {
+      return Left(LocalDataSourceFailure(e.toString()));
+    }
   }
 }

@@ -35,7 +35,9 @@ class AddCategoryButton extends StatelessWidget {
             child: Row(
               children: const [
                 Icon(Icons.add),
-                Text("Add Category"),
+                Flexible(
+                  child: Text("Add Category"),
+                ),
               ],
             ),
           ),

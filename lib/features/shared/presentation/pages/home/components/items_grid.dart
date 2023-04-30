@@ -1,4 +1,5 @@
 import 'package:advanced_gpt/core/util/constants/colors.dart';
+import 'package:advanced_gpt/features/items/domain/entities/item.dart';
 import 'package:advanced_gpt/features/shared/presentation/cubit/home/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,9 +25,35 @@ class ItemsGrid extends StatelessWidget {
             if (index == 0) {
               return const AddItemButton();
             }
+            final item = state.items.items[index - 1];
+            return ItemGridTile(item: item);
           },
         );
       },
+    );
+  }
+}
+
+class ItemGridTile extends StatelessWidget {
+  const ItemGridTile({
+    super.key,
+    required this.item,
+  });
+
+  final Item item;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: InkWell(
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+              color: kGreyColor, borderRadius: BorderRadius.circular(15)),
+          child: Text(item.title),
+        ),
+      ),
     );
   }
 }

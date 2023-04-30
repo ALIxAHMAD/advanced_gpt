@@ -3,8 +3,14 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:advanced_gpt/core/router/router.gr.dart';
+import 'package:advanced_gpt/core/util/constants/colors.dart';
 import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
 import 'package:advanced_gpt/features/shared/presentation/cubit/create_item/create_item_cubit.dart';
+
+import 'components/body_card.dart';
+import 'components/create_item_card.dart';
+import 'widgets/error_card.dart';
 
 @RoutePage()
 class CreateItemPage extends StatefulWidget {
@@ -45,10 +51,59 @@ class CreateItemScreenWeb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Create Item"),
-      ),
+    return BlocConsumer<CreateItemCubit, CreateItemState>(
+      bloc: BlocProvider.of<CreateItemCubit>(context),
+      listener: (context, state) {
+        if (state.itemId != "") {
+          AutoRouter.of(context).replaceAll([const HomeRoute()]);
+        }
+      },
+      builder: (context, state) {
+        return Scaffold(
+          body: Row(
+            children: [
+              const Spacer(),
+              Expanded(
+                flex: 3,
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      const CreateItemCard(),
+                      if (state.errorMessage != "")
+                        ErrorCard(
+                          errorMessage: state.errorMessage,
+                        ),
+                      if (state.body != "" && !state.isLoading)
+                        BodyCard(body: state.body),
+                      if (state.isLoading) const LoadingIndicator(),
+                    ],
+                  ),
+                ),
+              ),
+              const Spacer(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class LoadingIndicator extends StatelessWidget {
+  const LoadingIndicator({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(19.0),
+      child: Center(
+          child: CircularProgressIndicator(
+        color: kGreenColor,
+      )),
     );
   }
 }

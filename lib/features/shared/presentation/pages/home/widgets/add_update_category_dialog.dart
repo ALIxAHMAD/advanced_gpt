@@ -20,6 +20,7 @@ class AddUpdateCategoryDialog extends StatelessWidget {
           ? const Text("Update Category")
           : const Text("Add Category"),
       content: TextFormField(
+        maxLines: null,
         controller: controller,
         decoration: InputDecoration(
           focusedBorder: UnderlineInputBorder(

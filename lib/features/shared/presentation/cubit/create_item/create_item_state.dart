@@ -33,6 +33,7 @@ class CreateItemState extends Equatable {
         user,
         assistant,
         system,
+        itemId,
       ];
 
   factory CreateItemState.init() {

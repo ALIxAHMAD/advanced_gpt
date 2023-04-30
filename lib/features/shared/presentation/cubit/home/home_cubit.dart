@@ -10,6 +10,7 @@ import '../../../../categories/domain/usecases/create_category.dart';
 import '../../../../categories/domain/usecases/delete_category.dart';
 import '../../../../categories/domain/usecases/list_categories.dart';
 import '../../../../categories/domain/usecases/update_category.dart';
+import '../../../../items/domain/usecases/delete_items.dart';
 
 part 'home_state.dart';
 
@@ -21,6 +22,7 @@ class HomeCubit extends Cubit<HomeState> {
   final DeleteCategoryUseCase deleteCategoryUseCase;
   // items use cases
   final ListItemsByCategoryIdUseCase listItemsByCategoryIdUseCase;
+  final DeleteItemsUseCase deleteItemsUseCase;
 
   HomeCubit({
     required CategoriesRepository categoriesRepository,
@@ -32,6 +34,7 @@ class HomeCubit extends Cubit<HomeState> {
         listItemsByCategoryIdUseCase = ListItemsByCategoryIdUseCase(
           itemsRepository,
         ),
+        deleteItemsUseCase = DeleteItemsUseCase(itemsRepository),
         super(HomeState.init());
 
   void init() async {
@@ -46,6 +49,10 @@ class HomeCubit extends Cubit<HomeState> {
 
   void deleteCategory(String id) async {
     emit(state.copyWith(errorMessage: ""));
+    deleteItems(id);
+    if (state.errorMessage != "") {
+      return;
+    }
     final response = await deleteCategoryUseCase(id);
     response.fold(
       (l) {
@@ -61,6 +68,16 @@ class HomeCubit extends Cubit<HomeState> {
           ));
         }
       },
+    );
+  }
+
+  void deleteItems(String categoryId) async {
+    final response = await deleteItemsUseCase(categoryId);
+    response.fold(
+      (l) {
+        emit(state.copyWith(errorMessage: l.message));
+      },
+      (r) {},
     );
   }
 

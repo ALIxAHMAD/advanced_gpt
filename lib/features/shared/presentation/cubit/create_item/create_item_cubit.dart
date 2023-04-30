@@ -31,7 +31,14 @@ class CreateItemCubit extends Cubit<CreateItemState> {
     emit(state.copyWith(assistant: assistant));
   }
 
+  void titleOnChange(String title) {
+    emit(state.copyWith(title: title));
+  }
+
   void getBodyCompletion() async {
+    if (state.system == "" && state.user == "" && state.assistant == "") {
+      return;
+    }
     emit(state.copyWith(errorMessage: "", isLoading: true));
     final response = await itemBodyCompletionUseCase(
       state.system,
@@ -49,6 +56,9 @@ class CreateItemCubit extends Cubit<CreateItemState> {
   }
 
   void createItem() async {
+    if (state.title == "" || state.body == "") {
+      return;
+    }
     emit(state.copyWith(errorMessage: ""));
     final response = await createItemUSeCase(
       state.title,
