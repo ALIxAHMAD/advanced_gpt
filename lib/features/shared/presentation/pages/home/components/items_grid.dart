@@ -56,7 +56,15 @@ class ItemGridTile extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
               color: kGreyColor, borderRadius: BorderRadius.circular(15)),
-          child: Text(item.title),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text(
+              item.title,
+              maxLines: 3,
+              softWrap: true,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
         ),
       ),
     );

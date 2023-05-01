@@ -17,6 +17,7 @@ class UpdateDeleteCategoryMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = BlocProvider.of<HomeCubit>(context);
     return PopupMenuButton(
+      tooltip: '',
       itemBuilder: (context) {
         return [
           PopupMenuItem(
