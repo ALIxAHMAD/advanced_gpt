@@ -132,7 +132,6 @@ class PrometsCubit extends Cubit<PrometsState> {
 
   void updatePromet() async {
     if (state.prometToUpdate == Promet.empty()) {
-      emit(state.copyWith(errorMessage: "asdasdad"));
       return;
     }
     emit(state.copyWith(errorMessage: ""));
