@@ -3,6 +3,9 @@ import 'package:advanced_gpt/features/items/data/datasources/local_datasource/hi
 import 'package:advanced_gpt/features/items/data/datasources/remote_datasource/dart_openai/openai_data_source.dart';
 import 'package:advanced_gpt/features/items/data/models/item.dart';
 import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
+import 'package:advanced_gpt/features/promets/data/datasources/hive/hive_data_source.dart';
+import 'package:advanced_gpt/features/promets/data/models/promet.dart';
+import 'package:advanced_gpt/features/promets/domain/repositories/promets.dart';
 import 'package:dart_openai/openai.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -17,9 +20,11 @@ import 'package:hive/hive.dart';
 import 'package:path_provider/path_provider.dart' as path_provider;
 
 import 'features/items/data/repositories/items_impl.dart';
+import 'features/promets/data/repositories/promets_impl.dart';
 
 const categoriesBoxName = 'categories';
 const itemsBoxName = 'items';
+const prometsBoxName = 'promets';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,9 +36,11 @@ void main() async {
   // Register our adapters to hive
   Hive.registerAdapter(CategoryModelAdapter());
   Hive.registerAdapter(ItemModelAdapter());
+  Hive.registerAdapter(PrometModelAdapter());
   // Open our boxes
   await Hive.openBox<CategoryModel>(categoriesBoxName);
   await Hive.openBox<ItemModel>(itemsBoxName);
+  await Hive.openBox<PrometModel>(prometsBoxName);
   // load our environment variables
   await dotenv.load(fileName: ".env");
   runApp(MyApp());
@@ -62,11 +69,20 @@ class MyApp extends StatelessWidget {
           create: (context) {
             OpenAI.apiKey = env.apiKey;
             return ItemsRepositoryImpl(
-              remoteDataSource: OpenAIItemsDataSource(openAI: OpenAI.instance),
+              remoteDataSource: OpenAIItemsDataSource(
+                openAI: OpenAI.instance,
+              ),
               localDataSource: HiveItemsDataSource(),
             );
           },
         ),
+        RepositoryProvider<PrometsRepository>(
+          create: (context) {
+            return PrometsRepositoryImpl(
+              dataSource: HivePrometsDataSource(),
+            );
+          },
+        )
       ],
       // return MaterialApp with routing
       // the start page is the home page
