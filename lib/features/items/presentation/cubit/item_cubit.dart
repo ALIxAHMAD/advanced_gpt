@@ -40,4 +40,8 @@ class ItemCubit extends Cubit<ItemState> {
       },
     );
   }
+
+  void clearErrorMessage() {
+    emit(state.copyWith(errorMessage: ""));
+  }
 }

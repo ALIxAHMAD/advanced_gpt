@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/router/router.gr.dart';
 import '../../../../../../core/util/constants/colors.dart';
 import '../../../cubit/create_item/create_item_cubit.dart';
+import 'chose_ppromet_dialog.dart';
 
 class CreateItemActionsMenu extends StatelessWidget {
   const CreateItemActionsMenu({
@@ -67,6 +68,37 @@ class CreateItemActionsMenu extends StatelessWidget {
                     Icon(Icons.save),
                     Flexible(
                       child: Text("Save"),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+          child: GestureDetector(
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (context) {
+                  Widget dialog = const ChosePrometDialog();
+                  return BlocProvider.value(
+                    value: cubit,
+                    child: dialog,
+                  );
+                },
+              );
+            },
+            child: Card(
+              color: kBlackColor,
+              child: Padding(
+                padding: const EdgeInsets.all(4.0),
+                child: Row(
+                  children: const [
+                    Icon(Icons.list),
+                    Flexible(
+                      child: Text("Use Promet"),
                     ),
                   ],
                 ),

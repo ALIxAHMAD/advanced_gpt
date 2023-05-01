@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:advanced_gpt/features/promets/domain/repositories/promets.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +32,7 @@ class _CreateItemPageState extends State<CreateItemPage> {
     super.initState();
     cubit = CreateItemCubit(
       itemsRepository: RepositoryProvider.of<ItemsRepository>(context),
+      prometsRepository: RepositoryProvider.of<PrometsRepository>(context),
     );
     cubit.init(widget.categoryId);
   }
@@ -51,8 +53,9 @@ class CreateItemScreenWeb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = BlocProvider.of<CreateItemCubit>(context);
     return BlocConsumer<CreateItemCubit, CreateItemState>(
-      bloc: BlocProvider.of<CreateItemCubit>(context),
+      bloc: cubit,
       listener: (context, state) {
         if (state.itemId != "") {
           AutoRouter.of(context).replaceAll([const HomeRoute()]);

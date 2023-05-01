@@ -12,55 +12,67 @@ class CreateItemForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = BlocProvider.of<CreateItemCubit>(context);
-    return Form(
-        child: Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: TextFormField(
-            maxLines: null,
-            onChanged: cubit.systemOnChange,
-            cursorColor: kGreenColor,
-            decoration: const InputDecoration(
-              hintText: "System",
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.grey, width: 2),
+    return BlocBuilder<CreateItemCubit, CreateItemState>(
+      bloc: cubit,
+      builder: (context, state) {
+        return Form(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: TextFormField(
+                  key: Key(state.promet.system),
+                  initialValue: state.promet.system,
+                  maxLines: null,
+                  onChanged: cubit.systemOnChange,
+                  cursorColor: kGreenColor,
+                  decoration: const InputDecoration(
+                    hintText: "System",
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: Colors.grey, width: 2),
+                    ),
+                    border: OutlineInputBorder(),
+                  ),
+                ),
               ),
-              border: OutlineInputBorder(),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: TextFormField(
-            maxLines: null,
-            onChanged: cubit.userOnChange,
-            cursorColor: kGreenColor,
-            decoration: const InputDecoration(
-              hintText: "User",
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.grey, width: 2),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: TextFormField(
+                  key: Key(state.promet.user),
+                  initialValue: state.promet.user,
+                  maxLines: null,
+                  onChanged: cubit.userOnChange,
+                  cursorColor: kGreenColor,
+                  decoration: const InputDecoration(
+                    hintText: "User",
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: Colors.grey, width: 2),
+                    ),
+                    border: OutlineInputBorder(),
+                  ),
+                ),
               ),
-              border: OutlineInputBorder(),
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: TextFormField(
-            maxLines: null,
-            onChanged: cubit.assistantOnChange,
-            cursorColor: kGreenColor,
-            decoration: const InputDecoration(
-              hintText: "Assistant",
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.grey, width: 2),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: TextFormField(
+                  key: Key(state.assistant),
+                  initialValue: state.assistant,
+                  maxLines: null,
+                  onChanged: cubit.assistantOnChange,
+                  cursorColor: kGreenColor,
+                  decoration: const InputDecoration(
+                    hintText: "Assistant",
+                    focusedBorder: UnderlineInputBorder(
+                      borderSide: BorderSide(color: Colors.grey, width: 2),
+                    ),
+                    border: OutlineInputBorder(),
+                  ),
+                ),
               ),
-              border: OutlineInputBorder(),
-            ),
+            ],
           ),
-        ),
-      ],
-    ));
+        );
+      },
+    );
   }
 }

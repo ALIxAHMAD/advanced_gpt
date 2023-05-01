@@ -1,9 +1,11 @@
+import 'package:advanced_gpt/core/router/router.gr.dart';
 import 'package:advanced_gpt/core/util/widgets/error_dialog.dart';
 import 'package:advanced_gpt/features/items/data/repositories/items_impl.dart';
 import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
 import 'package:advanced_gpt/features/shared/presentation/pages/home/components/items_grid.dart';
 import 'package:auto_route/auto_route.dart';
 
+import '../../../../../core/util/constants/colors.dart';
 import '../../../../categories/domain/repositories/category.dart';
 import '../../cubit/home/home_cubit.dart';
 import 'components/categories_list.dart';
@@ -47,7 +49,9 @@ class HomeScreenWeb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = BlocProvider.of<HomeCubit>(context);
     return BlocConsumer<HomeCubit, HomeState>(
+      bloc: cubit,
       listener: (context, state) {
         if (state.errorMessage != "") {
           showDialog(
@@ -56,10 +60,19 @@ class HomeScreenWeb extends StatelessWidget {
               return ErrorDialog(message: state.errorMessage);
             },
           );
+          cubit.clearErrorMessage();
         }
       },
       builder: (context, state) {
         return Scaffold(
+          floatingActionButton: IconButton(
+            tooltip: "Promets",
+            onPressed: () {
+              AutoRouter.of(context).replaceAll([const PrometsRoute()]);
+            },
+            icon: const Icon(Icons.list_sharp),
+          ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.endTop,
           body: Row(
             children: [
               Expanded(

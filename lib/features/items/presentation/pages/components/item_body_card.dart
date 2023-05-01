@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/util/constants/colors.dart';
 import '../../cubit/item_cubit.dart';
 
 class ItemBodyCard extends StatelessWidget {
@@ -17,7 +18,17 @@ class ItemBodyCard extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           child: Card(
             child: Container(
-              color: Colors.grey[900],
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    kBlackColor,
+                    Colors.grey[900]!,
+                    kBlackColor,
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

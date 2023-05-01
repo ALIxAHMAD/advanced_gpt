@@ -11,6 +11,9 @@ class CreateItemState extends Equatable {
   final String errorMessage;
   final bool isLoading;
   final String itemId;
+  final Promet promet;
+  final Promets promets;
+
   const CreateItemState({
     required this.categoryId,
     required this.title,
@@ -21,6 +24,8 @@ class CreateItemState extends Equatable {
     required this.errorMessage,
     required this.isLoading,
     required this.itemId,
+    required this.promet,
+    required this.promets,
   });
 
   @override
@@ -34,10 +39,13 @@ class CreateItemState extends Equatable {
         assistant,
         system,
         itemId,
+        promet,
+        promet.system,
+        promets,
       ];
 
   factory CreateItemState.init() {
-    return const CreateItemState(
+    return CreateItemState(
       categoryId: "",
       title: "",
       body: "",
@@ -47,6 +55,8 @@ class CreateItemState extends Equatable {
       errorMessage: "",
       itemId: "",
       isLoading: false,
+      promet: Promet.empty(),
+      promets: Promets(promets: []),
     );
   }
 
@@ -60,6 +70,8 @@ class CreateItemState extends Equatable {
     String? errorMessage,
     bool? isLoading,
     String? itemId,
+    Promet? promet,
+    Promets? promets,
   }) {
     return CreateItemState(
       categoryId: categoryId ?? this.categoryId,
@@ -71,6 +83,8 @@ class CreateItemState extends Equatable {
       errorMessage: errorMessage ?? this.errorMessage,
       isLoading: isLoading ?? this.isLoading,
       itemId: itemId ?? this.itemId,
+      promet: promet ?? this.promet,
+      promets: promets ?? this.promets,
     );
   }
 }

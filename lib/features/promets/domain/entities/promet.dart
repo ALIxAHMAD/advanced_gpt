@@ -12,6 +12,14 @@ class Promet {
     required this.assistant,
     required this.id,
   });
+  factory Promet.empty() {
+    return Promet(
+      system: "",
+      user: "",
+      assistant: "",
+      id: "",
+    );
+  }
 }
 
 class Promets {

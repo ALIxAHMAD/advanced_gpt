@@ -71,6 +71,10 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
+  void clearErrorMessage() {
+    emit(state.copyWith(errorMessage: ""));
+  }
+
   void deleteItems(String categoryId) async {
     final response = await deleteItemsUseCase(categoryId);
     response.fold(

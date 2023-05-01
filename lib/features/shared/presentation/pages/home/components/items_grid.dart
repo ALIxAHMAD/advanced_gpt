@@ -15,21 +15,24 @@ class ItemsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
-        return GridView.builder(
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 200,
-            childAspectRatio: 4 / 2,
-            crossAxisSpacing: 20,
-            mainAxisSpacing: 20,
+        return Padding(
+          padding: const EdgeInsets.only(top: 28),
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 200,
+              childAspectRatio: 4 / 2,
+              crossAxisSpacing: 20,
+              mainAxisSpacing: 20,
+            ),
+            itemCount: state.items.items.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return const AddItemButton();
+              }
+              final item = state.items.items[index - 1];
+              return ItemGridTile(item: item);
+            },
           ),
-          itemCount: state.items.items.length + 1,
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return const AddItemButton();
-            }
-            final item = state.items.items[index - 1];
-            return ItemGridTile(item: item);
-          },
         );
       },
     );

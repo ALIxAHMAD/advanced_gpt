@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../../core/util/constants/colors.dart';
+
 class BodyCard extends StatelessWidget {
   const BodyCard({
     Key? key,
@@ -13,7 +15,17 @@ class BodyCard extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: Card(
         child: Container(
-          color: Colors.grey[900],
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                kBlackColor,
+                Colors.grey[900]!,
+                kBlackColor,
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

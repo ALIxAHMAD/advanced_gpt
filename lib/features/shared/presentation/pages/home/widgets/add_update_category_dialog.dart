@@ -19,19 +19,22 @@ class AddUpdateCategoryDialog extends StatelessWidget {
       title: id != null
           ? const Text("Update Category")
           : const Text("Add Category"),
-      content: TextFormField(
-        maxLines: null,
-        controller: controller,
-        decoration: InputDecoration(
-          focusedBorder: UnderlineInputBorder(
-            borderSide: BorderSide(color: kGreyColor!, width: 2),
+      content: SizedBox(
+        width: 300,
+        child: TextFormField(
+          maxLines: null,
+          controller: controller,
+          decoration: InputDecoration(
+            focusedBorder: UnderlineInputBorder(
+              borderSide: BorderSide(color: kGreyColor!, width: 2),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: kGreyColor!, width: 2),
+            ),
+            hintText: "Enter Name",
           ),
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(color: kGreyColor!, width: 2),
-          ),
-          hintText: "Enter Name",
+          cursorColor: kGreenColor,
         ),
-        cursorColor: kGreenColor,
       ),
       actions: [
         ElevatedButton(

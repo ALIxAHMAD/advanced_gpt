@@ -31,6 +31,9 @@ class AppRouter extends $AppRouter {
         ),
         AutoRoute(
           page: ItemRoute.page,
-        )
+        ),
+        AutoRoute(
+          page: PrometsRoute.page,
+        ),
       ];
 }

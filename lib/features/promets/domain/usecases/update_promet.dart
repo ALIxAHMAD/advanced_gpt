@@ -10,7 +10,7 @@ class UpdatePrometUseCase {
 
   UpdatePrometUseCase(this.repository);
 
-  Future<Either<Failure, Success>> updatePromet(
+  Future<Either<Failure, Success>> call(
     String id,
     String system,
     String user,

@@ -68,6 +68,7 @@ class ItemScreenWeb extends StatelessWidget {
               return ErrorDialog(message: state.errorMessage);
             },
           );
+          cubit.clearErrorMessage();
         }
       },
       builder: (context, state) {
