@@ -36,6 +36,10 @@ class CreateItemCubit extends Cubit<CreateItemState> {
     );
   }
 
+  void choosingPromet() {
+    emit(state.copyWith(promet: Promet.empty()));
+  }
+
   void chosePromet(String id) {
     final promet = state.promets.promets.firstWhere(
       (element) => element.id == id,

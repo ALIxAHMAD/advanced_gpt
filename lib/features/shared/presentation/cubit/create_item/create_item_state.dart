@@ -40,7 +40,6 @@ class CreateItemState extends Equatable {
         system,
         itemId,
         promet,
-        promet.system,
         promets,
       ];
 

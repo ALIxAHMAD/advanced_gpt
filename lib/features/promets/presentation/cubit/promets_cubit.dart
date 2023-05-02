@@ -94,7 +94,9 @@ class PrometsCubit extends Cubit<PrometsState> {
   }
 
   void createPromet() async {
-    if (state.newPromet == Promet.empty()) {
+    if (state.newPromet.assistant == "" &&
+        state.newPromet.user == "" &&
+        state.newPromet.system == "") {
       return;
     }
     emit(state.copyWith(errorMessage: ""));

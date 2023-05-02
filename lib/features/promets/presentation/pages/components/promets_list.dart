@@ -7,6 +7,7 @@ import 'package:advanced_gpt/features/promets/presentation/cubit/promets_cubit.d
 import 'package:advanced_gpt/features/promets/presentation/pages/widgets/update_promet_dialog.dart';
 
 import '../../../../../core/util/constants/colors.dart';
+import '../widgets/update_delete_promet_menu.dart';
 
 class PrometsList extends StatelessWidget {
   const PrometsList({
@@ -127,89 +128,6 @@ class PrometListTile extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class UpdateDeletePrometMenu extends StatelessWidget {
-  const UpdateDeletePrometMenu({
-    Key? key,
-    required this.promet,
-  }) : super(key: key);
-  final Promet promet;
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = BlocProvider.of<PrometsCubit>(context);
-    return PopupMenuButton(
-      tooltip: '',
-      itemBuilder: (context) {
-        return [
-          PopupMenuItem(
-            onTap: () {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                cubit.selectPrometToUpdate(promet.id);
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    Widget dialog = const UpdatePrometDialog();
-                    return BlocProvider<PrometsCubit>.value(
-                      value: cubit,
-                      child: dialog,
-                    );
-                  },
-                );
-              });
-            },
-            child: const Text("Update"),
-          ),
-          PopupMenuItem(
-            onTap: () {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                showDialog(
-                  context: context,
-                  builder: (context) {
-                    Widget dialog = DeletePrometDialog(id: promet.id);
-                    return BlocProvider<PrometsCubit>.value(
-                      value: cubit,
-                      child: dialog,
-                    );
-                  },
-                );
-              });
-            },
-            child: const Text("Delete"),
-          ),
-        ];
-      },
-    );
-  }
-}
-
-class DeletePrometDialog extends StatelessWidget {
-  const DeletePrometDialog({
-    super.key,
-    required this.id,
-  });
-
-  final String id;
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text("Delete Promet"),
-      content: const Text("Are you sure you want to delete this promet?"),
-      actions: [
-        ElevatedButton(
-          style: ButtonStyle(
-              backgroundColor: MaterialStateProperty.all(kGreenColor)),
-          onPressed: () {
-            BlocProvider.of<PrometsCubit>(context).deletePromet(id);
-            Navigator.of(context).pop();
-          },
-          child: const Text("Ok"),
-        )
-      ],
     );
   }
 }

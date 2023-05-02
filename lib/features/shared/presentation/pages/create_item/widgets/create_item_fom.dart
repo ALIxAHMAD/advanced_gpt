@@ -22,7 +22,7 @@ class CreateItemForm extends StatelessWidget {
                 padding: const EdgeInsets.all(16.0),
                 child: TextFormField(
                   key: Key(state.promet.system),
-                  initialValue: state.promet.system,
+                  initialValue: state.system,
                   maxLines: null,
                   onChanged: cubit.systemOnChange,
                   cursorColor: kGreenColor,
@@ -39,7 +39,7 @@ class CreateItemForm extends StatelessWidget {
                 padding: const EdgeInsets.all(16.0),
                 child: TextFormField(
                   key: Key(state.promet.user),
-                  initialValue: state.promet.user,
+                  initialValue: state.user,
                   maxLines: null,
                   onChanged: cubit.userOnChange,
                   cursorColor: kGreenColor,
@@ -55,7 +55,7 @@ class CreateItemForm extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextFormField(
-                  key: Key(state.assistant),
+                  key: Key(state.promet.assistant),
                   initialValue: state.assistant,
                   maxLines: null,
                   onChanged: cubit.assistantOnChange,

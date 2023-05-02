@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../core/router/router.gr.dart';
 import '../../../../../../core/util/constants/colors.dart';
 import '../../../cubit/create_item/create_item_cubit.dart';
-import 'chose_ppromet_dialog.dart';
+import 'chose_promet_dialog.dart';
 
 class CreateItemActionsMenu extends StatelessWidget {
   const CreateItemActionsMenu({
@@ -79,6 +79,7 @@ class CreateItemActionsMenu extends StatelessWidget {
           padding: const EdgeInsets.only(left: 8, right: 8, bottom: 4),
           child: GestureDetector(
             onTap: () {
+              cubit.choosingPromet();
               showDialog(
                 context: context,
                 builder: (context) {

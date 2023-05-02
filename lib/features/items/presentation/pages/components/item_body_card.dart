@@ -17,8 +17,12 @@ class ItemBodyCard extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.all(8.0),
           child: Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16.0),
+            ),
             child: Container(
               decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16.0),
                 gradient: LinearGradient(
                   colors: [
                     kBlackColor,
@@ -43,6 +47,7 @@ class ItemBodyCard extends StatelessWidget {
                             fontWeight: FontWeight.w300,
                             fontSize: 17,
                             letterSpacing: 1.2,
+                            height: 1.3,
                           ),
                         ),
                       ),
