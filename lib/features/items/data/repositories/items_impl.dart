@@ -110,7 +110,7 @@ class ItemsRepositoryImpl implements ItemsRepository {
       );
       return Right(result);
     } catch (e) {
-      return Left(LocalDataSourceFailure(e.toString()));
+      return Left(ServerFailure(e.toString()));
     }
   }
 }
