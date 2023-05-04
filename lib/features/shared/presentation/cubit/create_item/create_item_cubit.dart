@@ -1,9 +1,9 @@
-import 'package:advanced_gpt/features/items/domain/entities/item.dart';
 import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
 import 'package:advanced_gpt/features/items/domain/usecases/create_item.dart';
 import 'package:advanced_gpt/features/items/domain/usecases/item_body_completion.dart';
+import 'package:advanced_gpt/features/items/domain/usecases/item_body_completion_stream.dart';
 import 'package:advanced_gpt/features/promets/domain/usecases/list_promets.dart';
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../promets/domain/entities/promet.dart';
@@ -15,12 +15,15 @@ class CreateItemCubit extends Cubit<CreateItemState> {
   final CreateItemUSeCase createItemUSeCase;
   final ItemBodyCompletionUseCase itemBodyCompletionUseCase;
   final ListPrometsUseCase listPrometsUseCase;
+  final ItemBodyCompletionStreamUseCase itemBodyCompletionStreamUseCase;
   CreateItemCubit({
     required ItemsRepository itemsRepository,
     required PrometsRepository prometsRepository,
   })  : createItemUSeCase = CreateItemUSeCase(itemsRepository),
         itemBodyCompletionUseCase = ItemBodyCompletionUseCase(itemsRepository),
         listPrometsUseCase = ListPrometsUseCase(prometsRepository),
+        itemBodyCompletionStreamUseCase =
+            ItemBodyCompletionStreamUseCase(itemsRepository),
         super(CreateItemState.init());
 
   void init(String categoryId) async {
@@ -70,11 +73,48 @@ class CreateItemCubit extends Cubit<CreateItemState> {
     emit(state.copyWith(title: title));
   }
 
-  void getBodyCompletion() async {
-    if (state.system == "" && state.user == "" && state.assistant == "") {
+  void getBodyCompletionStream() async {
+    if (state.system == "" && state.user == "" && state.assistant == "" ||
+        state.isLoading ||
+        state.isGenerating) {
       return;
     }
     emit(state.copyWith(errorMessage: "", isLoading: true));
+    final response = await itemBodyCompletionStreamUseCase(
+      state.system,
+      state.user,
+      state.assistant,
+    );
+    response.fold((l) {
+      if (isClosed) {
+        return;
+      }
+      emit(state.copyWith(errorMessage: l.message, isLoading: false));
+    }, (r) {
+      emit(state.copyWith(isLoading: false, body: "", isGenerating: true));
+      r.listen((element) {
+        if (isClosed) {
+          return;
+        }
+        final newBody = state.body + element.body;
+        emit(state.copyWith(body: newBody));
+      }, onDone: () {
+        if (isClosed) {
+          return;
+        }
+        emit(state.copyWith(isGenerating: false));
+      }, onError: (e) {
+        emit(state.copyWith(errorMessage: e.toString()));
+      });
+    });
+  }
+
+  void getBodyCompletion() async {
+    // if (state.system == "" && state.user == "" && state.assistant == "" ||
+    //     state.isLoading) {
+    //   return;
+    // }
+    emit(state.copyWith(errorMessage: ""));
     final response = await itemBodyCompletionUseCase(
       state.system,
       state.user,
@@ -85,7 +125,7 @@ class CreateItemCubit extends Cubit<CreateItemState> {
         emit(state.copyWith(errorMessage: l.message, isLoading: false));
       },
       (r) {
-        emit(state.copyWith(isLoading: false, body: r.body));
+        // emit(state.copyWith(isLoading: false, body: r.body));
       },
     );
   }

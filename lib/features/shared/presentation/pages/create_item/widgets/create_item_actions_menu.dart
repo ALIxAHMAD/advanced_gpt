@@ -23,7 +23,7 @@ class CreateItemActionsMenu extends StatelessWidget {
           padding: const EdgeInsets.only(left: 8, right: 8, bottom: 4),
           child: GestureDetector(
             onTap: () {
-              cubit.getBodyCompletion();
+              cubit.getBodyCompletionStream();
             },
             child: Card(
               color: kBlackColor,
@@ -31,7 +31,10 @@ class CreateItemActionsMenu extends StatelessWidget {
                 padding: const EdgeInsets.all(4.0),
                 child: Row(
                   children: const [
-                    Icon(Icons.send),
+                    Padding(
+                      padding: EdgeInsets.only(right: 8.0),
+                      child: Icon(Icons.send),
+                    ),
                     Flexible(
                       child: Text("Send"),
                     ),
@@ -65,7 +68,10 @@ class CreateItemActionsMenu extends StatelessWidget {
                 padding: const EdgeInsets.all(4.0),
                 child: Row(
                   children: const [
-                    Icon(Icons.save),
+                    Padding(
+                      padding: EdgeInsets.only(right: 8.0),
+                      child: Icon(Icons.save),
+                    ),
                     Flexible(
                       child: Text("Save"),
                     ),
@@ -97,7 +103,10 @@ class CreateItemActionsMenu extends StatelessWidget {
                 padding: const EdgeInsets.all(4.0),
                 child: Row(
                   children: const [
-                    Icon(Icons.list),
+                    Padding(
+                      padding: EdgeInsets.only(right: 8.0),
+                      child: Icon(Icons.list),
+                    ),
                     Flexible(
                       child: Text("Use Promet"),
                     ),
@@ -119,7 +128,10 @@ class CreateItemActionsMenu extends StatelessWidget {
                 padding: const EdgeInsets.all(4.0),
                 child: Row(
                   children: const [
-                    Icon(Icons.home),
+                    Padding(
+                      padding: EdgeInsets.only(right: 8.0),
+                      child: Icon(Icons.home),
+                    ),
                     Flexible(
                       child: Text("Cancel"),
                     ),

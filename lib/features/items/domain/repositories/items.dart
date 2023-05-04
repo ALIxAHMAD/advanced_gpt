@@ -30,4 +30,9 @@ abstract class ItemsRepository {
     String user,
     String assistant,
   );
+  Future<Either<Failure, Stream<ItemBodyCompletion>>> itemBodyCompletionStream(
+    String system,
+    String user,
+    String assistant,
+  );
 }

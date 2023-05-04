@@ -70,11 +70,23 @@ class PrometsScreenWeb extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: Column(
-                  children: const [
-                    PrometsBar(),
-                    Expanded(
-                      child: PrometsList(),
-                    ),
+                  children: [
+                    const PrometsBar(),
+                    state.promets.promets.isEmpty
+                        ? const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 8.0),
+                            child: Center(
+                              child: Text(
+                                "No promets are created",
+                                style: TextStyle(
+                                  fontSize: 25,
+                                ),
+                              ),
+                            ),
+                          )
+                        : const Expanded(
+                            child: PrometsList(),
+                          ),
                   ],
                 ),
               ),

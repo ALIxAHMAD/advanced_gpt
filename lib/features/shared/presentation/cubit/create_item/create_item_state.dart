@@ -13,6 +13,7 @@ class CreateItemState extends Equatable {
   final String itemId;
   final Promet promet;
   final Promets promets;
+  final bool isGenerating;
 
   const CreateItemState({
     required this.categoryId,
@@ -26,6 +27,7 @@ class CreateItemState extends Equatable {
     required this.itemId,
     required this.promet,
     required this.promets,
+    required this.isGenerating,
   });
 
   @override
@@ -41,10 +43,12 @@ class CreateItemState extends Equatable {
         itemId,
         promet,
         promets,
+        isGenerating,
       ];
 
   factory CreateItemState.init() {
     return CreateItemState(
+      isGenerating: false,
       categoryId: "",
       title: "",
       body: "",
@@ -71,6 +75,7 @@ class CreateItemState extends Equatable {
     String? itemId,
     Promet? promet,
     Promets? promets,
+    bool? isGenerating,
   }) {
     return CreateItemState(
       categoryId: categoryId ?? this.categoryId,
@@ -84,6 +89,7 @@ class CreateItemState extends Equatable {
       itemId: itemId ?? this.itemId,
       promet: promet ?? this.promet,
       promets: promets ?? this.promets,
+      isGenerating: isGenerating ?? this.isGenerating,
     );
   }
 }

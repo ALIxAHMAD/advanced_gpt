@@ -7,4 +7,9 @@ abstract class ItemsRemoteDataSource {
     String user,
     String assistant,
   );
+  Future<Stream<ItemBodyCompletion>> itemBodyCompletionStream(
+    String system,
+    String user,
+    String assistant,
+  );
 }

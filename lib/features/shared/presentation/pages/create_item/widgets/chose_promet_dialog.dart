@@ -13,13 +13,14 @@ class ChosePrometDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = BlocProvider.of<CreateItemCubit>(context);
     return Dialog(
+      elevation: 0,
       backgroundColor: Colors.transparent,
       child: SizedBox(
         width: 500,
         child: cubit.state.promets.promets.isEmpty
             ? Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: GestureDetector(
+                child: InkWell(
                   onTap: () {
                     Navigator.of(context).pop();
                   },

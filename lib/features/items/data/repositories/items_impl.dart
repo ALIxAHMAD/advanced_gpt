@@ -7,6 +7,7 @@ import 'package:advanced_gpt/features/items/data/datasources/remote_datasource/d
 
 import '../../../../core/result/failure.dart';
 import '../../../../core/result/success.dart';
+import '../../../../core/util/helper/connectivity.dart';
 import '../../domain/entities/item.dart';
 import '../../domain/repositories/items.dart';
 
@@ -86,6 +87,28 @@ class ItemsRepositoryImpl implements ItemsRepository {
     try {
       await localDataSource.deleteItems(categoryId);
       return Right(Success());
+    } catch (e) {
+      return Left(LocalDataSourceFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Stream<ItemBodyCompletion>>> itemBodyCompletionStream(
+    String system,
+    String user,
+    String assistant,
+  ) async {
+    final isConnectedToInternet = await isConnected();
+    if (!isConnectedToInternet) {
+      return const Left(ServerFailure("No internet connection"));
+    }
+    try {
+      final result = await remoteDataSource.itemBodyCompletionStream(
+        system,
+        user,
+        assistant,
+      );
+      return Right(result);
     } catch (e) {
       return Left(LocalDataSourceFailure(e.toString()));
     }

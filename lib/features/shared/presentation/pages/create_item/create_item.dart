@@ -78,6 +78,7 @@ class CreateItemScreenWeb extends StatelessWidget {
                         ErrorCard(
                           errorMessage: state.errorMessage,
                         ),
+                      if (state.isGenerating) const GeneratingIndicator(),
                       if (state.body != "" && !state.isLoading)
                         BodyCard(body: state.body),
                       if (state.isLoading) const LoadingIndicator(),
@@ -90,6 +91,22 @@ class CreateItemScreenWeb extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class GeneratingIndicator extends StatelessWidget {
+  const GeneratingIndicator({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      width: 200,
+      child: LinearProgressIndicator(
+        color: kGreenColor,
+      ),
     );
   }
 }
