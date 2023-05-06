@@ -49,9 +49,9 @@ class CreateItemCubit extends Cubit<CreateItemState> {
     );
     emit(
       state.copyWith(
-        system: promet.system,
-        user: promet.user,
-        assistant: promet.assistant,
+        system: promet.system == "" ? state.system : promet.system,
+        user: promet.user == "" ? state.user : promet.user,
+        assistant: promet.assistant == "" ? state.assistant : promet.assistant,
         promet: promet,
       ),
     );
@@ -110,10 +110,10 @@ class CreateItemCubit extends Cubit<CreateItemState> {
   }
 
   void getBodyCompletion() async {
-    // if (state.system == "" && state.user == "" && state.assistant == "" ||
-    //     state.isLoading) {
-    //   return;
-    // }
+    if (state.system == "" && state.user == "" && state.assistant == "" ||
+        state.isLoading) {
+      return;
+    }
     emit(state.copyWith(errorMessage: ""));
     final response = await itemBodyCompletionUseCase(
       state.system,
@@ -125,7 +125,7 @@ class CreateItemCubit extends Cubit<CreateItemState> {
         emit(state.copyWith(errorMessage: l.message, isLoading: false));
       },
       (r) {
-        // emit(state.copyWith(isLoading: false, body: r.body));
+        emit(state.copyWith(isLoading: false, body: r.body));
       },
     );
   }
