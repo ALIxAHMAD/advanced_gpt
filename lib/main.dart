@@ -29,10 +29,8 @@ const prometsBoxName = 'promets';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Path to a directory where the application may place data that is user-generated
-  final applicationDocumentsDirectory =
-      await path_provider.getApplicationDocumentsDirectory();
-  // Initialize Hive by giving it a home directory.
-  Hive.init(applicationDocumentsDirectory.path);
+  // Initialize Hive
+  Hive.init(null);
   // Register our adapters to hive
   Hive.registerAdapter(CategoryModelAdapter());
   Hive.registerAdapter(ItemModelAdapter());
