@@ -213,10 +213,10 @@ packages:
     dependency: "direct main"
     description:
       name: dart_openai
-      sha256: "237bb132769b5bcc344b140e05b7ea56da4db93f22e00da9e30b28a981dacb84"
+      sha256: "5cd769602d35a258667f0af7ee4177b6505ae8e4e7f5c38dbc87d0cfbd762a7b"
       url: "https://pub.dev"
     source: hosted
-    version: "1.9.6"
+    version: "1.9.91"
   dart_style:
     dependency: transitive
     description:

@@ -104,7 +104,10 @@ class CreateItemCubit extends Cubit<CreateItemState> {
         }
         emit(state.copyWith(isGenerating: false));
       }, onError: (e) {
-        emit(state.copyWith(errorMessage: e.toString()));
+        if (isClosed) {
+          return;
+        }
+        emit(state.copyWith(errorMessage: e.toString(), isGenerating: false));
       });
     });
   }
