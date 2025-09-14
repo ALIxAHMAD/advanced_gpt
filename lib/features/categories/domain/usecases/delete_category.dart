@@ -1,7 +1,8 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../../core/result/failure.dart';
 import '../../../../core/result/success.dart';
 import '../repositories/category.dart';
-import 'package:dartz/dartz.dart';
 
 // Delete category use case that will be used in our presentation
 class DeleteCategoryUseCase {

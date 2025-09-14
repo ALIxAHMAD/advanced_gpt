@@ -1,8 +1,9 @@
-import 'package:advanced_gpt/core/util/helper/id.dart';
-import 'package:advanced_gpt/features/promets/data/datasources/local_data_source.dart';
-import 'package:advanced_gpt/features/promets/data/models/promet.dart';
-import 'package:advanced_gpt/main.dart';
 import 'package:hive/hive.dart';
+
+import '../../../../../core/util/helper/id.dart';
+import '../../../../../main.dart';
+import '../../models/promet.dart';
+import '../local_data_source.dart';
 
 class HivePrometsDataSource implements PrometsLocalDataSource {
   final prometsBox = Hive.box<PrometModel>(prometsBoxName);

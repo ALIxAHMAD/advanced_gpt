@@ -1,11 +1,9 @@
-import 'package:advanced_gpt/core/router/router.gr.dart';
-import 'package:advanced_gpt/core/util/widgets/error_dialog.dart';
-import 'package:advanced_gpt/features/items/data/repositories/items_impl.dart';
-import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
-import 'package:advanced_gpt/features/shared/presentation/pages/home/components/items_grid.dart';
+import '../../../../../core/router/router.gr.dart';
+import '../../../../../core/util/widgets/error_dialog.dart';
+import '../../../../items/domain/repositories/items.dart';
+import 'components/items_grid.dart';
 import 'package:auto_route/auto_route.dart';
 
-import '../../../../../core/util/constants/colors.dart';
 import '../../../../categories/domain/repositories/category.dart';
 import '../../cubit/home/home_cubit.dart';
 import 'components/categories_list.dart';

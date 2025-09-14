@@ -1,7 +1,8 @@
-import 'package:advanced_gpt/core/result/failure.dart';
-import 'package:advanced_gpt/features/promets/domain/entities/promet.dart';
-import 'package:advanced_gpt/features/promets/domain/repositories/promets.dart';
 import 'package:dartz/dartz.dart';
+
+import '../../../../core/result/failure.dart';
+import '../entities/promet.dart';
+import '../repositories/promets.dart';
 
 // list promets use case to use in our presentation
 class ListPrometsUseCase {

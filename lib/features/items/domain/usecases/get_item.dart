@@ -1,7 +1,8 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../../core/result/failure.dart';
 import '../entities/item.dart';
 import '../repositories/items.dart';
-import 'package:dartz/dartz.dart';
 
 // Get item use case that will be used in our presentation
 class GetItemUseCase {

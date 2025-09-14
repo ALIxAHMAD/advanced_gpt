@@ -1,17 +1,12 @@
-import 'package:advanced_gpt/core/util/constants/colors.dart';
-import 'package:advanced_gpt/features/promets/domain/repositories/promets.dart';
-import 'package:advanced_gpt/features/promets/presentation/cubit/promets_cubit.dart';
-import 'package:advanced_gpt/features/promets/presentation/pages/components/promets_list.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/router/router.gr.dart';
 import '../../../../core/util/widgets/error_dialog.dart';
+import '../../domain/repositories/promets.dart';
+import '../cubit/promets_cubit.dart';
 import 'components/promets_bar.dart';
-import 'widgets/update_promet_dialog.dart';
+import 'components/promets_list.dart';
 
 @RoutePage()
 class PrometsPage extends StatefulWidget {

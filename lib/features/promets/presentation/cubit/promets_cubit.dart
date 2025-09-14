@@ -1,8 +1,8 @@
-import 'package:advanced_gpt/features/promets/domain/repositories/promets.dart';
-import 'package:advanced_gpt/features/promets/domain/usecases/create_promet.dart';
-import 'package:advanced_gpt/features/promets/domain/usecases/delete_promet.dart';
-import 'package:advanced_gpt/features/promets/domain/usecases/list_promets.dart';
-import 'package:advanced_gpt/features/promets/domain/usecases/update_promet.dart';
+import '../../domain/repositories/promets.dart';
+import '../../domain/usecases/create_promet.dart';
+import '../../domain/usecases/delete_promet.dart';
+import '../../domain/usecases/list_promets.dart';
+import '../../domain/usecases/update_promet.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 

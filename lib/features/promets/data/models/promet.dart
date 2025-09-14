@@ -1,4 +1,4 @@
-import 'package:advanced_gpt/features/promets/domain/entities/promet.dart';
+import '../../domain/entities/promet.dart';
 import 'package:hive/hive.dart';
 part 'promet.g.dart';
 

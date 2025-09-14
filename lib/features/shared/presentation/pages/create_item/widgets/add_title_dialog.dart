@@ -1,7 +1,5 @@
-import 'package:advanced_gpt/features/shared/presentation/cubit/create_item/create_item_cubit.dart';
+import '../../../cubit/create_item/create_item_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter/src/widgets/placeholder.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../core/util/constants/colors.dart';

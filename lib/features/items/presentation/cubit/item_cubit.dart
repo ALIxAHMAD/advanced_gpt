@@ -1,7 +1,8 @@
-import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
-import 'package:advanced_gpt/features/items/domain/usecases/delete_item.dart';
-import 'package:advanced_gpt/features/items/domain/usecases/get_item.dart';
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../domain/repositories/items.dart';
+import '../../domain/usecases/delete_item.dart';
+import '../../domain/usecases/get_item.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/item.dart';

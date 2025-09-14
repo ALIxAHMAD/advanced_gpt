@@ -1,5 +1,5 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:advanced_gpt/core/router/router.gr.dart';
+import 'router.gr.dart';
 
 // @MaterialAutoRouter(
 //   replaceInRouteName: 'Page|Screen,Route',

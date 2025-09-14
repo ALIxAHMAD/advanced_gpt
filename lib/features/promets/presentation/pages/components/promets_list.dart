@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:advanced_gpt/features/promets/domain/entities/promet.dart';
 import 'package:advanced_gpt/features/promets/presentation/cubit/promets_cubit.dart';
-import 'package:advanced_gpt/features/promets/presentation/pages/widgets/update_promet_dialog.dart';
 
 import '../../../../../core/util/constants/colors.dart';
 import '../widgets/update_delete_promet_menu.dart';

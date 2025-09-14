@@ -1,6 +1,6 @@
-import 'package:advanced_gpt/core/result/failure.dart';
-import 'package:advanced_gpt/core/result/success.dart';
-import 'package:advanced_gpt/features/promets/domain/entities/promet.dart';
+import '../../../../core/result/failure.dart';
+import '../../../../core/result/success.dart';
+import '../entities/promet.dart';
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/util/helper/id.dart';

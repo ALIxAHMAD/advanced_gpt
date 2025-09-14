@@ -1,5 +1,4 @@
-import 'package:advanced_gpt/core/util/helper/id.dart';
-
+import '../../../../core/util/helper/id.dart';
 import '../models/category.dart';
 
 abstract class CategoriesLocalDataSource {

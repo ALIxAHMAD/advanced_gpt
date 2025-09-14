@@ -1,6 +1,5 @@
-import 'package:advanced_gpt/features/promets/data/models/promet.dart';
-
 import '../../../../core/util/helper/id.dart';
+import '../models/promet.dart';
 
 abstract class PrometsLocalDataSource {
   // list all saved promets in data source

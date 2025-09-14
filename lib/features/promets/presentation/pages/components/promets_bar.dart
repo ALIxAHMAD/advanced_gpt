@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/router/router.gr.dart';
 import '../../cubit/promets_cubit.dart';
 import '../widgets/create_promet_dialog.dart';
-import '../widgets/update_promet_dialog.dart';
 
 class PrometsBar extends StatelessWidget {
   const PrometsBar({

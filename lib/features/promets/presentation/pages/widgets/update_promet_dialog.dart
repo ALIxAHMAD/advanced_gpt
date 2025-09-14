@@ -2,8 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:advanced_gpt/features/promets/domain/entities/promet.dart';
-
 import '../../../../../core/util/constants/colors.dart';
 import '../../cubit/promets_cubit.dart';
 

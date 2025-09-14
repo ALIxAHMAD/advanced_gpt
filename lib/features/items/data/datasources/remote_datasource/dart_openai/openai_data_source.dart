@@ -46,7 +46,7 @@ class OpenAIItemsDataSource implements ItemsRemoteDataSource {
     String assistant,
   ) async {
     final bodyCompletion = openAI.chat.createStream(
-      model: "gpt-3.5-turbo",
+      model: "gpt-3.5-turbo-0613",
       messages: [
         OpenAIChatCompletionChoiceMessageModel(
           role: OpenAIChatMessageRole.system,

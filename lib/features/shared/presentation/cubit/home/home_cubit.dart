@@ -1,6 +1,6 @@
-import 'package:advanced_gpt/features/items/domain/entities/item.dart';
-import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
-import 'package:advanced_gpt/features/items/domain/usecases/list_items_by_category_id.dart';
+import '../../../../items/domain/entities/item.dart';
+import '../../../../items/domain/repositories/items.dart';
+import '../../../../items/domain/usecases/list_items_by_category_id.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

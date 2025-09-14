@@ -1,15 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:advanced_gpt/core/router/router.gr.dart';
+import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
+import 'package:advanced_gpt/features/items/presentation/cubit/item_cubit.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:advanced_gpt/core/router/router.gr.dart';
-import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
-import 'package:advanced_gpt/features/items/presentation/cubit/item_cubit.dart';
-
-import '../../../../core/util/constants/colors.dart';
 import '../../../../core/util/widgets/error_dialog.dart';
-import '../widgets/delete_item_dialog.dart';
 import 'components/item_bar.dart';
 import 'components/item_body_card.dart';
 

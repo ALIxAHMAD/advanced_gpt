@@ -1,12 +1,13 @@
-import 'package:advanced_gpt/core/util/env/env.dart';
-import 'package:advanced_gpt/features/items/data/datasources/local_datasource/hive/hive_data_source.dart';
-import 'package:advanced_gpt/features/items/data/datasources/remote_datasource/dart_openai/openai_data_source.dart';
-import 'package:advanced_gpt/features/items/data/models/item.dart';
-import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
-import 'package:advanced_gpt/features/promets/data/datasources/hive/hive_data_source.dart';
-import 'package:advanced_gpt/features/promets/data/models/promet.dart';
-import 'package:advanced_gpt/features/promets/domain/repositories/promets.dart';
+import 'core/util/env/env.dart';
+import 'features/items/data/datasources/local_datasource/hive/hive_data_source.dart';
+import 'features/items/data/datasources/remote_datasource/dart_openai/openai_data_source.dart';
+import 'features/items/data/models/item.dart';
+import 'features/items/domain/repositories/items.dart';
+import 'features/promets/data/datasources/hive/hive_data_source.dart';
+import 'features/promets/data/models/promet.dart';
+import 'features/promets/domain/repositories/promets.dart';
 import 'package:dart_openai/openai.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'core/router/router.dart';
@@ -28,9 +29,16 @@ const prometsBoxName = 'promets';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Path to a directory where the application may place data that is user-generated
+
   // Initialize Hive
-  Hive.init(null);
+  if (kIsWeb) {
+    Hive.init(null);
+  } else {
+    // Path to a directory where the application may place data that is user-generated
+    final dir = await path_provider.getApplicationDocumentsDirectory();
+    Hive.init(dir.path);
+  }
+
   // Register our adapters to hive
   Hive.registerAdapter(CategoryModelAdapter());
   Hive.registerAdapter(ItemModelAdapter());

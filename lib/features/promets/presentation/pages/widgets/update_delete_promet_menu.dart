@@ -1,11 +1,10 @@
-import 'package:advanced_gpt/features/promets/presentation/pages/components/promets_list.dart';
-import 'package:advanced_gpt/features/promets/presentation/pages/widgets/delete_promet_dialog.dart';
-import 'package:advanced_gpt/features/promets/presentation/pages/widgets/update_promet_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/entities/promet.dart';
 import '../../cubit/promets_cubit.dart';
+import 'delete_promet_dialog.dart';
+import 'update_promet_dialog.dart';
 
 class UpdateDeletePrometMenu extends StatelessWidget {
   const UpdateDeletePrometMenu({

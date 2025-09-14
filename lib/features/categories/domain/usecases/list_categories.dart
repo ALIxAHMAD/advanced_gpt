@@ -1,7 +1,8 @@
+import 'package:dartz/dartz.dart';
+
 import '../../../../core/result/failure.dart';
 import '../entities/category.dart';
 import '../repositories/category.dart';
-import 'package:dartz/dartz.dart';
 
 // List categories use case that will be used in our presentation
 class ListCategoriesUseCase {

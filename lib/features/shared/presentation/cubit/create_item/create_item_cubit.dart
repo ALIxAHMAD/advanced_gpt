@@ -1,8 +1,8 @@
-import 'package:advanced_gpt/features/items/domain/repositories/items.dart';
-import 'package:advanced_gpt/features/items/domain/usecases/create_item.dart';
-import 'package:advanced_gpt/features/items/domain/usecases/item_body_completion.dart';
-import 'package:advanced_gpt/features/items/domain/usecases/item_body_completion_stream.dart';
-import 'package:advanced_gpt/features/promets/domain/usecases/list_promets.dart';
+import '../../../../items/domain/repositories/items.dart';
+import '../../../../items/domain/usecases/create_item.dart';
+import '../../../../items/domain/usecases/item_body_completion.dart';
+import '../../../../items/domain/usecases/item_body_completion_stream.dart';
+import '../../../../promets/domain/usecases/list_promets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 

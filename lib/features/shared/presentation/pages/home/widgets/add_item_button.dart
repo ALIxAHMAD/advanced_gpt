@@ -1,5 +1,5 @@
-import 'package:advanced_gpt/core/router/router.gr.dart';
-import 'package:advanced_gpt/features/shared/presentation/cubit/home/home_cubit.dart';
+import '../../../../../../core/router/router.gr.dart';
+import '../../../cubit/home/home_cubit.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
