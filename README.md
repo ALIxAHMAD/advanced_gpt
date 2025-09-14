@@ -33,8 +33,7 @@ a clean, modular architecture, allowing you to manage and reuse prompts with eas
 - **Hive**: A lightweight and fast key-value database, used for local data storage.
 
 - **dart_openai**: This package is used to interact with the GPT API for the core Q&A functionality.  
-## Unfortunately 
- - This app was built when gpt api had a free using plan, now it requires subscription, I don't have a screenshot where we get an answer from the api, and i don't have a subscription now.  
+## This is app was built for a client and he paid for it 
 
 The Home interface with the Math category selected.
 ![](screenshots/Screenshot%201.png)
@@ -50,3 +49,7 @@ The chat interface shows a saved prompt with a rule to 'always responds in Arabi
 ![](screenshots/Screenshot%206.png)
 A modal dialog for adding a new category.
 ![](screenshots/Screenshot%207.png)
+A saved answer. (sorry the title doesn't match the content but it was an old testing answer)
+![](screenshots/Screenshot%208.png)
+Freshly retrieved answer from gpt api. 
+![](screenshots/Screenshot%209.png)
