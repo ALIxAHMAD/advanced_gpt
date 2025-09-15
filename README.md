@@ -37,7 +37,7 @@ a clean, modular architecture, allowing you to manage and reuse prompts with eas
 
 The Home interface with the Math category selected.
 ![](screenshots/Screenshot%201.png)
-The Home interface with a button for categories.
+The Home interface with a button to navigate to prompts page.
 ![](screenshots/Screenshot%202.png)
 The prompt interface showing a saved prompt.
 ![](screenshots/Screenshot%203.png)
